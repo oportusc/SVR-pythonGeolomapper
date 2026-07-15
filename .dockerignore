@@ -1,0 +1,17 @@
+.git
+.gitignore
+
+# Entrenamiento / datasets — no los usa el server en runtime
+runs/
+PolePerfil-1/
+PolePerfil-2/
+Street-Pole-Detection-1/
+yolov8n.pt
+yolo26n.pt
+
+# Videos de prueba
+*.mp4
+
+# Docs / editor
+doc/
+SVR.code-workspace

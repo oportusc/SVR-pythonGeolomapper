@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pole Mapper · Documentación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
+<style>
+:root{
+  --bg:#0b0d12;
+  --bg-elev:#11141b;
+  --bg-elev-2:#161a23;
+  --border:#1f2430;
+  --border-strong:#2a3142;
+  --text:#e6e9ef;
+  --text-dim:#9aa3b2;
+  --text-mute:#6b7280;
+  --brand:#6366f1;
+  --brand-2:#22d3ee;
+  --brand-soft:rgba(99,102,241,.12);
+  --ok:#10b981;
+  --warn:#f59e0b;
+  --err:#ef4444;
+  --code-bg:#0f1218;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+code,pre{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+:not(pre)>code{background:var(--bg-elev-2);border:1px solid var(--border);padding:1px 6px;border-radius:5px;font-size:.85em;color:#f1c0e8}
+pre{background:var(--code-bg)!important;border:1px solid var(--border);border-radius:var(--radius);padding:16px;overflow:auto;font-size:13px;line-height:1.55;margin:14px 0}
+pre code{background:transparent!important;border:0;padding:0;color:#e6e9ef}
+
+/* layout */
+.app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+aside.sidebar{
+  position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;
+  background:linear-gradient(180deg,#0c0f15 0%,#0b0d12 100%);
+  border-right:1px solid var(--border);padding:22px 18px 40px;
+}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:22px;padding:6px 4px}
+.brand-mark{width:32px;height:32px;border-radius:9px;background:conic-gradient(from 220deg,#6366f1,#22d3ee,#a855f7,#6366f1);box-shadow:0 6px 20px rgba(99,102,241,.4);display:grid;place-items:center;font-weight:800;color:#0b0d12;font-size:14px}
+.brand-text{font-weight:700;font-size:15px;letter-spacing:.2px}
+.brand-text small{display:block;color:var(--text-mute);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:1.4px;margin-top:2px}
+
+.nav-group{margin-top:18px}
+.nav-group h4{margin:0 0 6px;padding:0 8px;font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:var(--text-mute);font-weight:600}
+.nav-group ul{list-style:none;margin:0;padding:0}
+.nav-group li a{display:block;padding:6px 10px;border-radius:8px;color:var(--text-dim);font-size:13.5px;font-weight:500;transition:all .12s ease}
+.nav-group li a:hover{background:var(--bg-elev-2);color:var(--text);text-decoration:none}
+.nav-group li a.active{background:var(--brand-soft);color:#c7d2fe}
+
+main{padding:48px 64px 120px;max-width:980px;width:100%}
+@media (max-width:1100px){main{padding:32px 28px}}
+@media (max-width:840px){.app{grid-template-columns:1fr}aside.sidebar{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--border)}}
+
+.hero{margin-bottom:42px;padding:36px 36px;border-radius:18px;background:radial-gradient(1200px 240px at 0% 0%,rgba(99,102,241,.18),transparent 60%),radial-gradient(800px 240px at 100% 0%,rgba(34,211,238,.12),transparent 60%),linear-gradient(180deg,#11141b,#0e1118);border:1px solid var(--border)}
+.hero .tag{display:inline-flex;align-items:center;gap:6px;background:rgba(34,211,238,.1);color:#67e8f9;border:1px solid rgba(34,211,238,.3);padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+.hero h1{font-size:42px;line-height:1.15;margin:16px 0 10px;letter-spacing:-.5px;font-weight:800;background:linear-gradient(180deg,#fff,#cfd3dc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:var(--text-dim);font-size:17px;max-width:720px}
+.hero .meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg-elev-2);border:1px solid var(--border-strong);padding:5px 10px;border-radius:8px;font-size:12px;color:var(--text-dim);font-weight:500}
+.chip strong{color:var(--text);font-weight:600}
+
+h2{font-size:26px;margin:54px 0 14px;letter-spacing:-.3px;font-weight:700;padding-bottom:10px;border-bottom:1px solid var(--border)}
+h3{font-size:18px;margin:30px 0 8px;font-weight:600;color:#e6e9ef}
+h4{font-size:14px;margin:18px 0 6px;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:.8px}
+
+p{margin:10px 0;color:#cbd1de}
+ul,ol{padding-left:22px;color:#cbd1de}
+li{margin:4px 0}
+li::marker{color:var(--text-mute)}
+
+blockquote{margin:14px 0;padding:12px 16px;border-left:3px solid var(--brand);background:var(--bg-elev);border-radius:0 10px 10px 0;color:var(--text-dim);font-style:italic}
+
+/* table */
+.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:var(--radius);margin:14px 0;background:var(--bg-elev)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--border)}
+th{background:var(--bg-elev-2);font-weight:600;color:var(--text);position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:rgba(99,102,241,.04)}
+td code{font-size:12px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);padding:16px;transition:all .18s ease;display:block;color:inherit}
+.card:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:var(--shadow);text-decoration:none}
+.card .id{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--brand-2);font-weight:600;letter-spacing:.5px}
+.card h5{margin:6px 0 4px;font-size:14.5px;color:var(--text);font-weight:600}
+.card p{margin:0;font-size:12.5px;color:var(--text-dim)}
+.card .status{display:inline-block;margin-top:10px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}
+.status.refined{background:rgba(16,185,129,.12);color:#34d399;border:1px solid rgba(16,185,129,.3)}
+.status.draft{background:rgba(245,158,11,.12);color:#fbbf24;border:1px solid rgba(245,158,11,.3)}
+
+/* callouts */
+.callout{margin:16px 0;padding:14px 16px;border-radius:10px;border:1px solid;display:flex;gap:12px;align-items:flex-start}
+.callout .ico{flex:0 0 22px;font-weight:700;font-size:14px;line-height:22px;width:22px;height:22px;border-radius:6px;display:grid;place-items:center}
+.callout.info{background:rgba(99,102,241,.08);border-color:rgba(99,102,241,.3);color:#c7d2fe}
+.callout.info .ico{background:rgba(99,102,241,.25);color:#e0e7ff}
+.callout.warn{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.3);color:#fde68a}
+.callout.warn .ico{background:rgba(245,158,11,.25);color:#fef3c7}
+.callout.ok{background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.3);color:#a7f3d0}
+.callout.ok .ico{background:rgba(16,185,129,.25);color:#d1fae5}
+
+/* mermaid */
+.mermaid{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin:18px 0;text-align:center;overflow:auto}
+
+/* anchor */
+section{scroll-margin-top:24px}
+.section-anchor{color:var(--text-mute);font-weight:400;font-size:.7em;margin-left:8px;opacity:0;transition:opacity .15s}
+h2:hover .section-anchor,h3:hover .section-anchor{opacity:1}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:700px){.grid-2{grid-template-columns:1fr}}
+
+.kv{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+.kv h5{margin:0 0 6px;font-size:13px;color:var(--text);font-weight:600}
+.kv code{font-size:12px}
+
+footer.foot{margin-top:80px;padding-top:28px;border-top:1px solid var(--border);color:var(--text-mute);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* scrollbar */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#222836;border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:#2e3547}
+
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--text-dim);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%}
+.dot.refined{background:#10b981}
+.dot.draft{background:#f59e0b}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-mark">P</div>
+    <div class="brand-text">Pole Mapper<small>Documentación · v1.0</small></div>
+  </div>
+
+  <nav>
+    <div class="nav-group">
+      <h4>Introducción</h4>
+      <ul>
+        <li><a href="#que-es" class="active">¿Qué es?</a></li>
+        <li><a href="#por-que">¿Por qué importa?</a></li>
+        <li><a href="#flujo">Flujo general</a></li>
+        <li><a href="#hardware">Hardware</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <h4>Arquitectura</h4>
+      <ul>
+        <li><a href="#decisiones">Decisiones técnicas</a></li>
+        <li><a href="#arquitectura">Componentes</a></li>
+        <li><a href="#sync">Sincronización GPS</a></li>
+        <li><a href="#estados">Estados de procesamiento</a></li>
+        <li><a href="#stack">Stack final</a></li>
+        <li><a href="#storage">Storage layout</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <h4>Modelo de datos</h4>
+      <ul>
+        <li><a href="#enums">Enums</a></li>
+        <li><a href="#video">Video</a></li>
+        <li><a href="#gpspoint">GpsPoint</a></li>
+        <li><a href="#pole">Pole</a></li>
+        <li><a href="#measurement">Measurement</a></li>
+        <li><a href="#er">Diagrama ER</a></li>
+        <li><a href="#volumen">Volumen estimado</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <h4>Contratos</h4>
+      <ul>
+        <li><a href="#contract-py">Node ↔ Python</a></li>
+        <li><a href="#contract-db">Worker ↔ BD</a></li>
+        <li><a href="#contract-rest">Frontend ↔ API REST</a></li>
+        <li><a href="#contract-bull">BullMQ jobs</a></li>
+        <li><a href="#contract-bug">Bug reporting</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <h4>API REST</h4>
+      <ul>
+        <li><a href="#endpoints">Endpoints</a></li>
+        <li><a href="#env">Variables de entorno</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <h4>Historias de usuario</h4>
+      <ul>
+        <li><a href="#historias">Índice (15)</a></li>
+        <li><a href="#orden">Orden de implementación</a></li>
+        <li><a href="#alcance">Fuera de alcance</a></li>
+      </ul>
+    </div>
+    <div class="nav-group">
+      <h4>Roadmap</h4>
+      <ul>
+        <li><a href="#proximos">Próximos pasos</a></li>
+        <li><a href="#resumen">Resumen ejecutivo</a></li>
+      </ul>
+    </div>
+  </nav>
+</aside>
+
+<main>
+
+<div class="hero">
+  <span class="tag">● Demo · v1.0</span>
+  <h1>Pole Mapper</h1>
+  <p>Sistema de mapeo georreferenciado de postes de luz mediante visión por computadora, para planificación de instalaciones de electricidad y fibra óptica.</p>
+  <div class="meta">
+    <span class="chip">Stack <strong>NestJS · Prisma · BullMQ · Postgres · YOLOv8</strong></span>
+    <span class="chip">Frontend <strong>HTML + Leaflet</strong></span>
+    <span class="chip">Estado <strong>13/15 historias refinadas</strong></span>
+  </div>
+</div>
+
+<section id="que-es">
+  <h2>1. ¿Qué es esto? <a class="section-anchor" href="#que-es">#</a></h2>
+  <p>Una herramienta que toma un <strong>video grabado desde una cámara montada en un vehículo</strong> + un <strong>track GPS</strong> (archivo GPX grabado en paralelo desde un celular), detecta automáticamente los postes de luz, y los muestra <strong>georreferenciados en un mapa interactivo</strong>.</p>
+  <p>Cada poste detectado puede marcarse con atributos (tiene electricidad, planificado para fibra, notas técnicas) y reportar errores a soporte.</p>
+  <div class="callout info">
+    <div class="ico">i</div>
+    <div><strong>Caso de uso real:</strong> un técnico recorre una cuadra (o conjunto de cuadras) en vehículo, graba el recorrido con una cámara fija en el techo + GPX del celular, sube los archivos, y obtiene un mapa con la posición de cada poste para planificar el tendido.</div>
+  </div>
+</section>
+
+<section id="por-que">
+  <h2>2. ¿Por qué importa? <a class="section-anchor" href="#por-que">#</a></h2>
+  <p>Hoy, mapear los postes de una zona requiere que un técnico vaya a la calle, tome notas a mano, las pase a una planilla y las geolocalice manualmente. Con este sistema, el mismo técnico <strong>solo graba</strong>: el resto es automático. Reduce horas de trabajo de campo y elimina el error de transcripción.</p>
+</section>
+
+<section id="flujo">
+  <h2>3. El flujo en una imagen <a class="section-anchor" href="#flujo">#</a></h2>
+  <div class="mermaid">
+flowchart LR
+    A[Tecnico graba<br/>video + GPX<br/>en la calle] --> B[Sube ambos<br/>archivos]
+    B --> C[YOLO detecta<br/>postes en cada frame]
+    C --> D[Sistema cruza<br/>cada frame con su<br/>posicion GPS]
+    D --> E[Cada poste obtiene<br/>una lat/lon final<br/>+ lado izq/der]
+    E --> F[Mapa con marcadores<br/>clicables + filtros]
+    F --> G[Tecnico edita<br/>atributos por poste<br/>y reporta errores]
+  </div>
+</section>
+
+<section id="hardware">
+  <h2>4. Hardware — escenario B <a class="section-anchor" href="#hardware">#</a></h2>
+  <p>La cámara y el celular son <strong>dos dispositivos independientes</strong>:</p>
+<pre><code>┌────────────────────────────┐
+│  Cámara montada en techo   │  ← graba video MP4
+│  (campo de visión: calle)  │
+└────────────────────────────┘
+           │  (mismo vehículo, distintos relojes)
+┌────────────────────────────┐
+│  Celular en la cabina      │  ← graba GPX (1 pto/seg)
+└────────────────────────────┘</code></pre>
+  <div class="callout warn">
+    <div class="ico">!</div>
+    <div>Esto introduce el <strong>problema del desfase entre relojes</strong>. Para la demo arrancamos con <strong>Plan A</strong> (apretar ambos botones a la vez, asumiendo error de 4-16 m) y queda abierta la decisión final entre planes B1/C/D/E. El roadmap incluye migrar a <strong>cámara con GPS embebido (GoPro Hero 5+ o similar)</strong> como solución definitiva.</div>
+  </div>
+</section>
+
+<section id="decisiones">
+  <h2>5. Decisiones técnicas clave <a class="section-anchor" href="#decisiones">#</a></h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Decisión</th><th>Elección</th><th>Por qué</th></tr></thead>
+      <tbody>
+        <tr><td>Lenguaje backend</td><td><strong>NestJS + TypeScript</strong></td><td>Modularidad, ecosistema maduro, integra con BullMQ y Prisma</td></tr>
+        <tr><td>Base de datos</td><td><strong>PostgreSQL 15+</strong></td><td>Evita la fricción de migrar SQLite → Postgres</td></tr>
+        <tr><td>ORM</td><td><strong>Prisma</strong></td><td>Tipado fuerte, migraciones explícitas</td></tr>
+        <tr><td>Cola de jobs</td><td><strong>BullMQ + Redis</strong></td><td>Bull deprecated; BullMQ es el sucesor activo</td></tr>
+        <tr><td>Detección</td><td><strong>YOLOv8 fine-tuned</strong> (clase única: <code>pole</code>)</td><td>COCO no tiene clase "poste"</td></tr>
+        <tr><td>Tracking</td><td><strong>BoT-SORT</strong></td><td>Tiene Camera Motion Compensation, mejor para cámara móvil</td></tr>
+        <tr><td>GPS</td><td><strong>Archivo GPX separado</strong>, sync por timestamp</td><td>Hardware: cámara + celular</td></tr>
+        <tr><td>Coordenadas</td><td><strong>WGS84 (lat/lon)</strong>, sin proyección</td><td>El GPS entrega así; Leaflet lo consume directo. SIRGAS/UTM no se necesita</td></tr>
+        <tr><td>Interpolación GPS</td><td><strong>Catmull-Rom</strong></td><td>Suaviza curvas mejor que lineal</td></tr>
+        <tr><td>Lateralidad (izq/der)</td><td><strong>Heurística</strong> bbox + heading + offset 3 m</td><td>Postes a ambos lados quedan separados visualmente</td></tr>
+        <tr><td>Mapa frontend</td><td><strong>Leaflet + OpenStreetMap</strong></td><td>Gratis, sin API key, cobertura urbana de Chile excelente</td></tr>
+        <tr><td>Velocidad del vehículo</td><td><strong>Derivada del GPS</strong> (Haversine)</td><td>Más precisa que <code>SpeedEstimator</code></td></tr>
+        <tr><td>Comunicación Node ↔ IA</td><td><code>child_process.spawn</code> + JSON</td><td>Simple, migrable a gRPC en producción</td></tr>
+        <tr><td>Frontend</td><td><strong>HTML + vanilla JS + Leaflet vía CDN</strong></td><td>Suficiente para demo, sin build system</td></tr>
+        <tr><td>Bug reporting</td><td><strong>Discord webhook</strong> + email SMTP</td><td>Cero setup, gratis. WhatsApp queda como futuro</td></tr>
+        <tr><td>Observabilidad</td><td><strong>Logs JSON</strong> (formato Loki-compatible)</td><td>Migrable a Loki/Grafana sin cambios</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="arquitectura">
+  <h2>6. Arquitectura general <a class="section-anchor" href="#arquitectura">#</a></h2>
+  <div class="mermaid">
+flowchart LR
+    User[Tecnico]
+    UI[Frontend HTML + Leaflet]
+    API[NestJS API]
+    Q[BullMQ]
+    R[(Redis)]
+    W[Worker NestJS]
+    PY[Script Python<br/>YOLO + BoT-SORT]
+    DB[(PostgreSQL)]
+    FS[/Storage local<br/>videos/id/*/]
+    DISC[Discord webhook]
+    SMTP[Email SMTP]
+
+    User -->|HTTP| UI
+    UI -->|REST| API
+    API -->|enqueue| Q
+    Q <-->|jobs| R
+    Q -->|consume| W
+    W -->|spawn| PY
+    PY -->|JSON + JPGs<br/>+ processing.log| FS
+    W -->|lee JSON<br/>sync GPX<br/>calcula posicion| DB
+    API -->|read/write| DB
+    API -->|serve video/JPG/log| FS
+    API -.->|POST /bug-reports| DISC
+    API -.->|POST /bug-reports| SMTP
+  </div>
+  <div class="callout info">
+    <div class="ico">i</div>
+    <div><strong>Punto clave:</strong> el script Python <em>no sabe nada de GPS</em>. Solo hace visión por computadora. La sincronización entre frames y coordenadas la hace el worker de NestJS después.</div>
+  </div>
+</section>
+
+<section id="sync">
+  <h2>7. Sincronización video ↔ GPS <a class="section-anchor" href="#sync">#</a></h2>
+  <div class="mermaid">
+flowchart LR
+    A[Frame 45 del video<br/>offsetMs = 1500] --> C{Lookup por<br/>tiempo}
+    B[Punto GPX en<br/>t = 1500 ms<br/>lat=-33.45 lon=-70.65] --> C
+    C --> D[Frame 45 tiene<br/>posicion -33.45, -70.65]
+    D --> E[YOLO detecto un poste<br/>en frame 45 -> ese poste<br/>esta ahi]
+  </div>
+  <ol>
+    <li>El video tiene <strong>30 frames/seg</strong>.</li>
+    <li>El GPX tiene <strong>1 punto/seg</strong> (precisión típica del celular).</li>
+    <li>Para cada frame se interpola la posición con <strong>Catmull-Rom</strong> entre los puntos GPX vecinos.</li>
+    <li>Si YOLO detecta un poste en ese frame, ese poste hereda la posición GPS.</li>
+    <li>Cada poste se ve en N frames consecutivos → tomamos la <strong>mediana</strong> de todas sus posiciones (robusta a outliers).</li>
+    <li>Se aplica un <strong>offset lateral de ~3 m</strong> perpendicular a la dirección de marcha según el bbox esté en la mitad izq/der del frame.</li>
+  </ol>
+  <div class="callout ok">
+    <div class="ico">✓</div>
+    <div><strong>Precisión esperada:</strong> 3-5 m con offset lateral. Sin offset: 5-10 m, postes "sobre la calle".</div>
+  </div>
+</section>
+
+<section id="estados">
+  <h2>8. Estados del procesamiento <a class="section-anchor" href="#estados">#</a></h2>
+  <div class="mermaid">
+stateDiagram-v2
+    [*] --> PENDING
+    PENDING --> PROCESSING_DETECTION: worker toma el job
+    PROCESSING_DETECTION --> PROCESSING_GPS_SYNC: YOLO+tracker OK
+    PROCESSING_GPS_SYNC --> PROCESSING_POSITION: sync OK
+    PROCESSING_POSITION --> PROCESSING_PERSIST: posiciones OK
+    PROCESSING_PERSIST --> COMPLETED: transacción OK
+    PROCESSING_DETECTION --> FAILED: error
+    PROCESSING_GPS_SYNC --> FAILED
+    PROCESSING_POSITION --> FAILED
+    PROCESSING_PERSIST --> FAILED
+    COMPLETED --> [*]: DELETE
+    FAILED --> [*]: DELETE
+    PENDING --> [*]: DELETE
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fase</th><th>Timing esperado</th></tr></thead>
+      <tbody>
+        <tr><td><code>PENDING</code></td><td>&lt; 30 s</td></tr>
+        <tr><td><code>PROCESSING_DETECTION</code></td><td>5 – 15 min (el grueso)</td></tr>
+        <tr><td><code>PROCESSING_GPS_SYNC</code></td><td>&lt; 5 s</td></tr>
+        <tr><td><code>PROCESSING_POSITION</code></td><td>&lt; 2 s</td></tr>
+        <tr><td><code>PROCESSING_PERSIST</code></td><td>&lt; 1 s</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Si un video se cuelga &gt; 20 min sin progreso, un cron lo marca <code>FAILED</code> automáticamente.</p>
+</section>
+
+<section id="stack">
+  <h2>9. Stack final <a class="section-anchor" href="#stack">#</a></h2>
+<pre><code>┌─────────────────────────────────────────────────────┐
+│  Frontend: HTML + vanilla JS + Leaflet + OSM        │
+├─────────────────────────────────────────────────────┤
+│  Backend:  NestJS + TypeScript + Prisma             │
+│  Queue:    BullMQ + Redis                           │
+│  DB:       PostgreSQL 15+                           │
+│  IA:       Python 3.10 + Ultralytics YOLOv8         │
+│            + BoT-SORT + OpenCV + gpxparser          │
+├─────────────────────────────────────────────────────┤
+│  Storage local: filesystem (migrable a S3)          │
+│  Infra: docker-compose (postgres, redis, nestjs)    │
+│  Observability: logs JSON estructurados (Loki-ready)│
+│  Bug reports: Discord webhook + email SMTP          │
+└─────────────────────────────────────────────────────┘</code></pre>
+</section>
+
+<section id="storage">
+  <h2>10. Storage layout <a class="section-anchor" href="#storage">#</a></h2>
+<pre><code>&lt;STORAGE_PATH&gt;/
+  videos/
+    42/
+      video.mp4
+      track.gpx
+      frames/
+        pole_7.jpg
+        pole_9.jpg
+        ...
+      processing.log
+      output.json
+  bug-reports.log    ← fallback si no hay canales configurados</code></pre>
+  <p>Cada video tiene una carpeta autocontenida. Borrar = <code>rm -rf videos/&lt;id&gt;/</code>.</p>
+</section>
+
+<h2 style="margin-top:80px">Modelo de datos</h2>
+
+<section id="enums">
+  <h3>Enums <a class="section-anchor" href="#enums">#</a></h3>
+  <div class="grid-2">
+    <div class="kv">
+      <h5>VideoStatus</h5>
+      <p>7 estados granulares del pipeline.</p>
+<pre><code class="language-prisma">enum VideoStatus {
+  PENDING
+  PROCESSING_DETECTION
+  PROCESSING_GPS_SYNC
+  PROCESSING_POSITION
+  PROCESSING_PERSIST
+  COMPLETED
+  FAILED
+}</code></pre>
+    </div>
+    <div class="kv">
+      <h5>TrackerType</h5>
+      <p>Algoritmo de tracking. Default BOTSORT.</p>
+<pre><code class="language-prisma">enum TrackerType {
+  BOTSORT
+  BYTETRACK
+}</code></pre>
+    </div>
+    <div class="kv">
+      <h5>PoleSide</h5>
+      <p>Lado de la calle (heurística US-06).</p>
+<pre><code class="language-prisma">enum PoleSide {
+  LEFT
+  RIGHT
+  UNKNOWN
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="video">
+  <h3>Entidad <code>Video</code> <a class="section-anchor" href="#video">#</a></h3>
+  <p>Representa un video subido al sistema con su track GPX asociado. Es la entidad raíz del agregado.</p>
+<pre><code class="language-prisma">model Video {
+  id                    Int          @id @default(autoincrement())
+  filename              String       @db.VarChar(255)
+  filePath              String       @db.VarChar(500)
+  fileHash              String       @unique @db.Char(64)
+  durationMs            Int
+  fps                   Float
+  width                 Int
+  height                Int
+  tracker               TrackerType  @default(BOTSORT)
+  recordedAt            DateTime?
+  status                VideoStatus  @default(PENDING)
+  progress              Int          @default(0)
+  errorMessage          String?      @db.Text
+  uploadedAt            DateTime     @default(now())
+  startedProcessingAt   DateTime?
+  completedAt           DateTime?
+  gpsPoints             GpsPoint[]
+  poles                 Pole[]
+
+  @@index([status])
+  @@index([uploadedAt])
+  @@index([status, startedProcessingAt])
+}</code></pre>
+  <ul>
+    <li><code>fileHash</code> es SHA-256 del video (deduplicación).</li>
+    <li><code>filePath</code> apunta a <code>&lt;STORAGE_PATH&gt;/videos/&lt;id&gt;/video.mp4</code>.</li>
+    <li><code>progress</code> se actualiza parseando <code>PROGRESS: N</code> del stdout del script Python.</li>
+    <li>El índice compuesto <code>(status, startedProcessingAt)</code> acelera el cron de stalled.</li>
+  </ul>
+</section>
+
+<section id="gpspoint">
+  <h3>Entidad <code>GpsPoint</code> <a class="section-anchor" href="#gpspoint">#</a></h3>
+  <p>Un punto del track GPX. Hay ~60 por video de 1 minuto a 1 Hz. Se persisten todos (incluso outliers) para auditoría.</p>
+<pre><code class="language-prisma">model GpsPoint {
+  id          Int       @id @default(autoincrement())
+  videoId     Int
+  video       Video     @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  offsetMs    Int
+  latitude    Float
+  longitude   Float
+  altitude    Float?
+  speedKmh    Float
+  isOutlier   Boolean   @default(false)
+
+  @@index([videoId, offsetMs])
+}</code></pre>
+</section>
+
+<section id="pole">
+  <h3>Entidad <code>Pole</code> <a class="section-anchor" href="#pole">#</a></h3>
+  <p>Un poste físico detectado en el video. Posición georreferenciada, métricas de calidad y atributos editables.</p>
+<pre><code class="language-prisma">model Pole {
+  id                       Int           @id @default(autoincrement())
+  videoId                  Int
+  video                    Video         @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  trackId                  Int
+  latitude                 Float
+  longitude                Float
+  rawMidLatitude           Float
+  rawMidLongitude          Float
+  side                     PoleSide
+  headingDegrees           Float?
+  firstFrameNum            Int
+  lastFrameNum             Int
+  referenceFramePath       String?       @db.VarChar(500)
+  measurementCount         Int
+  avgConfidence            Float
+  positionStdDevMeters     Float
+  lowConfidencePosition    Boolean       @default(false)
+  hasElectricity           Boolean       @default(false)
+  plannedForFiber          Boolean       @default(false)
+  installationNotes        String?       @db.VarChar(1000)
+  createdAt                DateTime      @default(now())
+  updatedAt                DateTime      @updatedAt
+  measurements             Measurement[]
+
+  @@unique([videoId, trackId])
+  @@index([videoId])
+}</code></pre>
+  <ul>
+    <li><code>trackId</code> es único <em>dentro del video</em>, no global.</li>
+    <li><code>latitude/longitude</code> es la posición final con offset lateral; <code>rawMid*</code> es la mediana cruda (debug).</li>
+    <li><code>side</code> = UNKNOWN si <code>ENABLE_LATERAL_OFFSET=false</code> o todos los bboxes en franja central.</li>
+    <li>Métricas derivadas persistidas (evitan AGG en cada query).</li>
+  </ul>
+</section>
+
+<section id="measurement">
+  <h3>Entidad <code>Measurement</code> <a class="section-anchor" href="#measurement">#</a></h3>
+  <p>Una detección individual de un poste en un frame específico. ~1800 por video de 1 min × N postes visibles.</p>
+<pre><code class="language-prisma">model Measurement {
+  id                  Int      @id @default(autoincrement())
+  poleId              Int
+  pole                Pole     @relation(fields: [poleId], references: [id], onDelete: Cascade)
+  frameNumber         Int
+  offsetMs            Int
+  confidence          Float
+  bboxX1              Float
+  bboxY1              Float
+  bboxX2              Float
+  bboxY2              Float
+  cameraLatitude      Float
+  cameraLongitude     Float
+  lowConfidenceSync   Boolean
+
+  @@index([poleId])
+  @@index([poleId, frameNumber])
+}</code></pre>
+  <div class="callout warn">
+    <div class="ico">!</div>
+    <div><code>offsetMs</code> se obtiene del propio video con <code>cap.get(cv2.CAP_PROP_POS_MSEC)</code>, <strong>nunca</strong> calculado como <code>frameNumber / fps</code>. Esto es obligatorio para soportar Variable Frame Rate.</div>
+  </div>
+</section>
+
+<section id="er">
+  <h3>Diagrama de relaciones <a class="section-anchor" href="#er">#</a></h3>
+  <div class="mermaid">
+erDiagram
+    Video ||--o{ GpsPoint : "tiene muchos"
+    Video ||--o{ Pole : "tiene muchos"
+    Pole ||--o{ Measurement : "tiene muchas"
+
+    Video {
+        int id PK
+        string fileHash UK
+        VideoStatus status
+        int progress
+    }
+    GpsPoint {
+        int id PK
+        int videoId FK
+        int offsetMs
+        float latitude
+        float longitude
+        bool isOutlier
+    }
+    Pole {
+        int id PK
+        int videoId FK
+        int trackId
+        float latitude
+        float longitude
+        PoleSide side
+        bool hasElectricity
+        bool plannedForFiber
+    }
+    Measurement {
+        int id PK
+        int poleId FK
+        int frameNumber
+        float confidence
+        float cameraLatitude
+        float cameraLongitude
+    }
+  </div>
+  <p>Cascada de borrado vía <code>onDelete: Cascade</code> en todas las relaciones: <code>DELETE Video</code> elimina sus <code>GpsPoint</code> y <code>Pole</code>, y a su vez todas las <code>Measurement</code>.</p>
+</section>
+
+<section id="volumen">
+  <h3>Volumen estimado <a class="section-anchor" href="#volumen">#</a></h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tabla</th><th>Filas / video</th><th>Tamaño aprox.</th></tr></thead>
+      <tbody>
+        <tr><td>Video</td><td>1</td><td>~1 KB</td></tr>
+        <tr><td>GpsPoint</td><td>~60</td><td>~6 KB</td></tr>
+        <tr><td>Pole</td><td>~10</td><td>~5 KB</td></tr>
+        <tr><td>Measurement</td><td>~18.000</td><td>~3 MB</td></tr>
+        <tr><td><strong>Total BD</strong></td><td>—</td><td><strong>~3 MB / video</strong></td></tr>
+        <tr><td>Archivos disco</td><td>—</td><td>~201 MB / video</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Capacidad para 100 videos por mes:</strong> 300 MB BD/mes + 20 GB disco/mes (necesita rotación en producción).</p>
+</section>
+
+<h2 style="margin-top:80px">Contratos</h2>
+
+<section id="contract-py">
+  <h3>1. Node ↔ Python (script de detección) <a class="section-anchor" href="#contract-py">#</a></h3>
+  <p>El script Python (<code>track_poles.py</code>) corre como subprocess del worker NestJS. Definir un contrato estable permite iterar cada lado por separado.</p>
+
+  <h4>Invocación</h4>
+<pre><code class="language-bash">python -u track_poles.py \
+  --video &lt;input.mp4&gt; \
+  --output-json &lt;output.json&gt; \
+  --frames-dir &lt;frames/video_&lt;id&gt;/&gt; \
+  --log &lt;processing.log&gt; \
+  --model &lt;model.pt&gt; \
+  --tracker botsort|bytetrack \
+  --confidence 0.5 \
+  --frame-skip 1 \
+  --inference-size 640 \
+  --warmup-seconds 2 \
+  --bbox-padding 0.10 \
+  --jpeg-quality 85 \
+  --progress-every 30 \
+  [--debug]</code></pre>
+
+  <div class="callout info">
+    <div class="ico">i</div>
+    <div><strong>Por qué <code>python -u</code>:</strong> sin esta flag, Python buffera stdout cuando no es una TTY. Las líneas <code>PROGRESS: N</code> quedan en el buffer y nunca llegan al worker hasta que el proceso termina.</div>
+  </div>
+
+  <h4>output.json (resultado)</h4>
+<pre><code class="language-json">{
+  "schemaVersion": "1.0",
+  "videoMetadata": {
+    "durationMs": 60000,
+    "fps": 30.0,
+    "width": 1920,
+    "height": 1080,
+    "totalFrames": 1800,
+    "processedFrames": 1800
+  },
+  "processingMetadata": {
+    "modelPath": "/models/poles.pt",
+    "tracker": "botsort",
+    "confidenceThreshold": 0.5,
+    "frameSkip": 1,
+    "inferenceSize": 640,
+    "warmupSeconds": 2,
+    "elapsedMs": 312500
+  },
+  "poles": [
+    {
+      "trackId": 1,
+      "firstFrameNum": 12,
+      "lastFrameNum": 287,
+      "referenceFramePath": "frames/video_42/pole_1.jpg",
+      "referenceFrameFrameNum": 142,
+      "referenceFrameConfidence": 0.91,
+      "measurements": [
+        { "frameNumber": 12, "offsetMs": 400, "confidence": 0.87, "bbox": [320.5, 410.2, 388.7, 950.1] },
+        { "frameNumber": 13, "offsetMs": 433, "confidence": 0.89, "bbox": [322.0, 409.8, 390.1, 951.4] }
+      ]
+    }
+  ]
+}</code></pre>
+
+  <h4>Exit codes</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Código</th><th>Significado</th><th>Mapping</th></tr></thead>
+      <tbody>
+        <tr><td><code>0</code></td><td>Éxito, output.json válido</td><td>—</td></tr>
+        <tr><td><code>1</code></td><td>Error de argumentos</td><td><code>INTERNAL_UNKNOWN</code></td></tr>
+        <tr><td><code>2</code></td><td>Video ilegible / corrupto</td><td><code>PROCESSING_VIDEO_CORRUPT_MID</code></td></tr>
+        <tr><td><code>3</code></td><td>Modelo no se pudo cargar</td><td><code>PROCESSING_MODEL_LOAD_FAILED</code></td></tr>
+        <tr><td><code>4</code></td><td>OOM / runtime inferencia</td><td><code>PROCESSING_OUT_OF_MEMORY</code></td></tr>
+        <tr><td>otros</td><td>Inesperado</td><td><code>INTERNAL_UNKNOWN</code></td></tr>
+        <tr><td>&gt; 20 min</td><td>Hang</td><td><code>PROCESSING_TIMEOUT</code></td></tr>
+        <tr><td>muere sin exit</td><td>Worker crash</td><td><code>PROCESSING_STALLED</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Log estructurado (processing.log)</h4>
+<pre><code class="language-json">{"ts":"2026-05-23T14:32:03.123Z","level":"info","event":"start","videoPath":"/data/videos/42/video.mp4"}
+{"ts":"2026-05-23T14:32:04.456Z","level":"info","event":"model_loaded","elapsedMs":1333}
+{"ts":"2026-05-23T14:32:05.821Z","level":"info","event":"frame","frame":30,"detections":2,"avgConfidence":0.78}
+{"ts":"2026-05-23T14:32:06.452Z","level":"warn","event":"low_confidence_detection","frame":52,"trackId":3,"confidence":0.51}
+{"ts":"2026-05-23T14:37:23.000Z","level":"info","event":"end","totalFrames":1800,"polesDetected":12}</code></pre>
+</section>
+
+<section id="contract-db">
+  <h3>2. Worker ↔ Base de datos <a class="section-anchor" href="#contract-db">#</a></h3>
+  <p>Todo el resultado de un video se persiste en <strong>una sola transacción Prisma</strong>. Garantiza atomicidad.</p>
+<pre><code class="language-typescript">await prisma.$transaction(async (tx) =&gt; {
+  await tx.gpsPoint.createMany({ data: gpsPoints });
+
+  for (const pole of poles) {
+    const createdPole = await tx.pole.create({ data: pole });
+    await tx.measurement.createMany({
+      data: pole.measurements.map(m =&gt; ({ ...m, poleId: createdPole.id }))
+    });
+  }
+
+  await tx.video.update({
+    where: { id: videoId },
+    data: { status: 'COMPLETED', progress: 100, completedAt: new Date() }
+  });
+});</code></pre>
+</section>
+
+<section id="contract-rest">
+  <h3>3. Frontend ↔ Backend (REST) <a class="section-anchor" href="#contract-rest">#</a></h3>
+  <p>Error envelope estándar NestJS:</p>
+<pre><code class="language-json">{
+  "statusCode": 400,
+  "errorCode": "VALIDATION_GPX_INVALID",
+  "message": "El archivo GPX no tiene formato válido.",
+  "error": "Bad Request"
+}</code></pre>
+  <h4>Cache headers</h4>
+  <ul>
+    <li>Recursos inmutables (frames, video): <code>Cache-Control: public, max-age=31536000, immutable</code></li>
+    <li>Estados terminales (COMPLETED/FAILED): <code>Cache-Control: public, max-age=300</code></li>
+    <li>Estados activos (PENDING/PROCESSING_*): <code>Cache-Control: no-store</code></li>
+  </ul>
+</section>
+
+<section id="contract-bull">
+  <h3>4. BullMQ — job <code>process-video</code> <a class="section-anchor" href="#contract-bull">#</a></h3>
+<pre><code class="language-typescript">queue.add('process-video', { videoId: number });
+
+// Configuración:
+{
+  attempts: 1,
+  removeOnComplete: true,
+  removeOnFail: false,
+  timeout: 20 * 60 * 1000,  // 20 min
+}</code></pre>
+</section>
+
+<section id="contract-bug">
+  <h3>5. Backend ↔ Canales de bug reporting <a class="section-anchor" href="#contract-bug">#</a></h3>
+<pre><code class="language-typescript">interface BugReport {
+  errorCode: string;
+  errorMessage: string;
+  videoId?: number;
+  userDescription?: string;
+  userAgent?: string;
+  timestamp: Date;
+  link?: string;
+}
+
+interface IBugReportChannel {
+  isEnabled(): boolean;
+  send(report: BugReport): Promise&lt;void&gt;;
+}</code></pre>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Channel</th><th>Implementación</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><code>DiscordWebhookChannel</code></td><td>POST embed Markdown</td><td>demo</td></tr>
+        <tr><td><code>EmailSmtpChannel</code></td><td>nodemailer SMTP</td><td>demo (opcional)</td></tr>
+        <tr><td><code>WhatsAppChannel</code></td><td>Twilio o WA Business</td><td>futuro</td></tr>
+        <tr><td><code>FileLogChannel</code></td><td>Append <code>bug-reports.log</code></td><td>fallback siempre activo</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="endpoints">
+  <h2>API REST — Endpoints <a class="section-anchor" href="#endpoints">#</a></h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Método</th><th>Endpoint</th><th>Historia</th><th>Descripción</th></tr></thead>
+      <tbody>
+        <tr><td>POST</td><td><code>/videos/upload</code></td><td>US-02</td><td>Sube video + GPX (multipart). Devuelve <code>videoId</code>.</td></tr>
+        <tr><td>GET</td><td><code>/videos</code></td><td>US-09, US-12</td><td>Lista de videos. Filtros: <code>?status=</code>.</td></tr>
+        <tr><td>GET</td><td><code>/videos/:id/status</code></td><td>US-08</td><td>Estado del procesamiento + métricas.</td></tr>
+        <tr><td>GET</td><td><code>/videos/:id/poles</code></td><td>US-09</td><td>Lista de postes del video con posiciones y atributos.</td></tr>
+        <tr><td>GET</td><td><code>/videos/:id/gps-track</code></td><td>US-09</td><td>Track del recorrido para dibujar polyline.</td></tr>
+        <tr><td>GET</td><td><code>/videos/:id/file</code></td><td>US-10</td><td>Archivo MP4 con soporte de Range requests.</td></tr>
+        <tr><td>GET</td><td><code>/videos/:id/processing-log</code></td><td>US-13</td><td>Log del procesamiento (visible en debug).</td></tr>
+        <tr><td>DELETE</td><td><code>/videos/:id</code></td><td>US-12</td><td>Borra video + cascada + archivos.</td></tr>
+        <tr><td>GET</td><td><code>/poles/:id</code></td><td>US-10</td><td>Detalle completo del poste.</td></tr>
+        <tr><td>GET</td><td><code>/poles/:id/reference-frame</code></td><td>US-07</td><td>JPG del recorte del poste.</td></tr>
+        <tr><td>PATCH</td><td><code>/poles/:id/infrastructure</code></td><td>US-11</td><td>Edita atributos editables.</td></tr>
+        <tr><td>POST</td><td><code>/poles/:id/reanalyze</code></td><td>US-15</td><td>Re-procesa un poste (futuro).</td></tr>
+        <tr><td>POST</td><td><code>/bug-reports</code></td><td>US-13</td><td>Envía reporte a canales configurados.</td></tr>
+        <tr><td>GET</td><td><code>/errors/catalog</code></td><td>US-13</td><td>Catálogo de códigos de error.</td></tr>
+        <tr><td>GET</td><td><code>/health</code></td><td>US-08</td><td>Healthcheck (Redis, DB).</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="env">
+  <h2>Variables de entorno <a class="section-anchor" href="#env">#</a></h2>
+  <div class="grid-2">
+    <div class="kv">
+      <h5>Infraestructura</h5>
+      <p><code>DATABASE_URL</code>, <code>REDIS_URL</code>, <code>STORAGE_PATH</code></p>
+    </div>
+    <div class="kv">
+      <h5>Detección + tracker (US-04)</h5>
+      <p><code>MODEL_PATH</code>, <code>TRACKER</code>, <code>CONFIDENCE_THRESHOLD</code>, <code>FRAME_SKIP</code>, <code>WARMUP_SECONDS</code>, <code>INFERENCE_SIZE</code>, <code>PROGRESS_REPORT_EVERY</code></p>
+    </div>
+    <div class="kv">
+      <h5>Procesamiento + timeout</h5>
+      <p><code>MAX_PROCESSING_MINUTES</code>, <code>STALLED_CHECK_INTERVAL_MINUTES</code>, <code>DEBUG_MODE</code>, <code>STATUS_CACHE_SECONDS</code></p>
+    </div>
+    <div class="kv">
+      <h5>Sincronización GPS (US-05)</h5>
+      <p><code>GPS_MAX_SPEED_KMH</code>, <code>GPS_GAP_WARNING_SECONDS</code>, <code>SYNC_OFFSET_MS</code></p>
+    </div>
+    <div class="kv">
+      <h5>Posición + lateralidad (US-06)</h5>
+      <p><code>MIN_MEASUREMENTS_PER_POLE</code>, <code>INCLUDE_LOW_CONFIDENCE_IN_MEDIAN</code>, <code>LOW_CONFIDENCE_POSITION_THRESHOLD</code>, <code>POSITION_STDDEV_WARN_METERS</code>, <code>ENABLE_LATERAL_OFFSET</code>, <code>LATERAL_OFFSET_METERS</code>, <code>LATERAL_AMBIGUITY_BAND</code></p>
+    </div>
+    <div class="kv">
+      <h5>Frame de referencia (US-07)</h5>
+      <p><code>BBOX_PADDING_PERCENT</code>, <code>JPEG_QUALITY</code>, <code>IMAGE_FORMAT</code></p>
+    </div>
+    <div class="kv">
+      <h5>Upload (US-02)</h5>
+      <p><code>MAX_UPLOAD_MB</code></p>
+    </div>
+    <div class="kv">
+      <h5>Bug reporting (US-13)</h5>
+      <p><code>BUG_REPORT_DISCORD_WEBHOOK_URL</code>, <code>BUG_REPORT_EMAIL_*</code>, <code>BUG_REPORT_SMTP_*</code></p>
+    </div>
+  </div>
+  <div class="callout info">
+    <div class="ico">i</div>
+    <div><code>DEBUG_MODE</code> (backend, env var) y <code>UI_DEBUG_MODE</code> (frontend, localStorage) son <strong>independientes</strong>.</div>
+  </div>
+</section>
+
+<section id="historias">
+  <h2>Historias de usuario <a class="section-anchor" href="#historias">#</a></h2>
+  <div class="legend">
+    <span><span class="dot refined"></span>refinada</span>
+    <span><span class="dot draft"></span>pincelazo (post-demo)</span>
+  </div>
+  <div class="cards">
+    <a class="card" href="04-stories/US-01-capture-field-data.md"><span class="id">US-01</span><h5>Capturar video y track GPX en campo</h5><p>Procedimiento de campo + plan de sincronización.</p><span class="status refined">Refinada</span></a>
+    <a class="card" href="04-stories/US-02-upload-video-and-gpx.md"><span class="id">US-02</span><h5>Subir video + GPX al sistema</h5><p>Backend / UI · multipart upload.</p><span class="status refined">Refinada</span></a>
+    <a class="card" href="04-stories/US-03-validate-and-enqueue.md"><span class="id">US-03</span><h5>Validar archivos y encolar procesamiento</h5><p>Backend · ffprobe + BullMQ.</p><span class="status refined">Refinada</span></a>
+    <a class="card" href="04-stories/US-04-detect-poles.md"><span class="id">US-04</span><h5>Detectar postes (YOLO + BoT-SORT)</h5><p>IA / Worker · script Python.</p><span class="status refined">Refinada</span></a>
+    <a class="card" href="04-stories/US-05-sync-frames-with-gps.md"><span class="id">US-05</span><h5>Sincronizar detecciones con GPS</h5><p>Worker · Catmull-Rom.</p><span class="status refined">Refinada</span></a>
+    <a class="card" href="04-stories/US-06-derive-pole-position.md"><span class="id">US-06</span><h5>Posición final + lateralidad</h5><p>Worker · mediana + offset lateral.</p><span class="status refined">Refinada</span></a>
+    <a class="card" href="04-stories/US-07-generate-reference-frame.md"><span class="id">US-07</span><h5>Frame de referencia por poste</h5><p>Worker · crop + JPG.</p><span class="status refined">Refinada</span></a>
+    <a class="card" href="04-stories/US-08-track-processing-status.md"><span class="id">US-08</span><h5>Estado del procesamiento</h5><p>Backend / UI · 7 estados + cron stalled.</p><span class="status refined">Refinada</span></a>
+    <a class="card" href="04-stories/US-09-view-poles-on-map.md"><span class="id">US-09</span><h5>Postes en mapa interactivo</h5><p>UI · Leaflet + OSM.</p><span class="status refined">Refinada</span></a>
+    <a class="card" href="04-stories/US-10-view-pole-detail.md"><span class="id">US-10</span><h5>Detalle de un poste</h5><p>UI · sidebar + video player.</p><span class="status refined">Refinada</span></a>
+    <a class="card" href="04-stories/US-11-edit-pole-attributes.md"><span class="id">US-11</span><h5>Editar atributos de infraestructura</h5><p>Backend / UI · hasElectricity, plannedForFiber.</p><span class="status refined">Refinada</span></a>
+    <a class="card" href="04-stories/US-12-delete-video.md"><span class="id">US-12</span><h5>Eliminar video + cascade</h5><p>Backend / UI · cleanup de disco.</p><span class="status refined">Refinada</span></a>
+    <a class="card" href="04-stories/US-13-handle-failures.md"><span class="id">US-13</span><h5>Manejo de errores + bug reporting</h5><p>Backend / UI · Discord + email.</p><span class="status refined">Refinada</span></a>
+    <a class="card" href="04-stories/US-14-dataset-bootstrap-pipeline.md"><span class="id">US-14</span><h5>Dataset bootstrap pipeline</h5><p>Side-project · post-demo.</p><span class="status draft">Pincelazo</span></a>
+    <a class="card" href="04-stories/US-15-on-demand-pole-reanalysis.md"><span class="id">US-15</span><h5>Re-análisis de un poste a pedido</h5><p>Backend / UI · post-demo.</p><span class="status draft">Pincelazo</span></a>
+  </div>
+</section>
+
+<section id="orden">
+  <h2>Orden sugerido de implementación <a class="section-anchor" href="#orden">#</a></h2>
+<pre><code>US-01 (procedimiento, no código)
+  ↓
+US-02 → US-03 → US-08   (pipeline de subida + status)
+  ↓
+US-04 → US-05 → US-06 → US-07   (worker completo end-to-end)
+  ↓
+US-09 → US-10 → US-11   (UI principal)
+  ↓
+US-12 → US-13   (eliminar + manejo de errores)
+  ↓
+US-14 en paralelo   (dataset, side-project)
+US-15 post-demo   (re-análisis a pedido)</code></pre>
+
+  <div class="callout warn">
+    <div class="ico">!</div>
+    <div><strong>Bloqueante actual:</strong> US-01 — decisión del plan de sincronización (A/B1/B2/C/D/E/F). US-02, US-03 y US-05 se implementan con Plan A provisional y se ajustan cuando se cierre.</div>
+  </div>
+</section>
+
+<section id="alcance">
+  <h2>Fuera de alcance de la demo <a class="section-anchor" href="#alcance">#</a></h2>
+  <ul>
+    <li>Autenticación / roles de usuario.</li>
+    <li>Deduplicación entre videos (postes duplicados si pasás dos veces por la misma cuadra).</li>
+    <li>Cancelación de jobs en ejecución (cron de 20 min los destraba como FAILED).</li>
+    <li>Job de limpieza automática de archivos huérfanos.</li>
+    <li>Múltiples workers distribuidos (requiere storage compartido).</li>
+    <li>Mapas oficiales (IDE Chile, capas catastrales). Solo OpenStreetMap.</li>
+    <li>Conversión a coordenadas oficiales (SIRGAS/UTM).</li>
+    <li>Estimación avanzada de distancia al poste (bbox + altura + bearing).</li>
+    <li>Notificaciones automáticas (email/push).</li>
+    <li>Métricas/dashboards (Grafana). Logs JSON listos para Loki cuando se quiera.</li>
+    <li>Mobile responsive completo.</li>
+    <li>WhatsApp para bug reports.</li>
+  </ul>
+</section>
+
+<section id="proximos">
+  <h2>Próximos pasos <a class="section-anchor" href="#proximos">#</a></h2>
+  <ol>
+    <li><strong>Cerrar US-01:</strong> decidir plan de sincronización definitivo con tu compañero.</li>
+    <li><strong>02-data-model.md:</strong> consolidar el schema Prisma completo en un solo archivo navegable.</li>
+    <li><strong>03-contracts.md:</strong> documentar el contrato JSON Node ↔ Python en detalle.</li>
+    <li><strong>docker-compose.yml:</strong> armar la infra mínima (postgres, redis, nestjs).</li>
+    <li><strong>US-14 en paralelo:</strong> arrancar el pipeline de dataset.</li>
+    <li><strong>MVP end-to-end</strong> con un video de prueba.</li>
+  </ol>
+</section>
+
+<section id="resumen">
+  <h2>Resumen ejecutivo <a class="section-anchor" href="#resumen">#</a></h2>
+  <p>Si vas a presentar esto en 5 minutos:</p>
+  <ol>
+    <li><strong>El problema:</strong> mapear postes a mano es lento y error-prone.</li>
+    <li><strong>La solución:</strong> cámara en vehículo + GPX del celu → mapa con postes detectados automáticamente.</li>
+    <li><strong>Cómo funciona:</strong> YOLO detecta, BoT-SORT trackea, GPS posiciona, mediana + offset lateral estabiliza.</li>
+    <li><strong>Por qué se puede hacer en una demo:</strong> stack estándar, tracking ya existe, mapa gratis, sin cuotas.</li>
+    <li><strong>Qué queda para después:</strong> cámara con GPS embebido, dedup entre videos, fine-tuning específico de Chile, integración con datos oficiales.</li>
+  </ol>
+</section>
+
+<footer class="foot">
+  <div>Pole Mapper · documentación generada desde <code>PLAN.md</code>, <code>02-data-model.md</code> y <code>03-contracts.md</code>.</div>
+  <div>v1.0 · 2026-05</div>
+</footer>
+
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+<script>
+mermaid.initialize({
+  startOnLoad: true,
+  theme: 'base',
+  themeVariables: {
+    background:'#11141b',
+    primaryColor:'#1f2430',
+    primaryTextColor:'#e6e9ef',
+    primaryBorderColor:'#6366f1',
+    lineColor:'#6b7280',
+    secondaryColor:'#161a23',
+    tertiaryColor:'#0f1218',
+    fontFamily:'Inter,system-ui,sans-serif',
+    fontSize:'14px'
+  },
+  flowchart:{curve:'basis',padding:14},
+  sequence:{useMaxWidth:true}
+});
+
+// scrollspy
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-group a');
+const linkMap = {};
+navLinks.forEach(a=>{ linkMap[a.getAttribute('href').slice(1)] = a; });
+
+function setActive(){
+  let current = '';
+  const y = window.scrollY + 120;
+  sections.forEach(s=>{
+    if(s.offsetTop <= y) current = s.id;
+  });
+  navLinks.forEach(a=>a.classList.remove('active'));
+  if(current && linkMap[current]) linkMap[current].classList.add('active');
+}
+window.addEventListener('scroll', setActive, {passive:true});
+window.addEventListener('load', setActive);
+</script>
+</body>
+</html>
